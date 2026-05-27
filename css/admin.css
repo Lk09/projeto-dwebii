@@ -1,0 +1,111 @@
+/* --- BARRA DE UTILIZADOR (Topo) --- */
+.user-bar {
+    background-color: rgb(140, 70, 45); /* Tom terracota escuro */
+    color: #fff;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: flex-end; /* Alinha tudo à direita */
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    font-family: sans-serif;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Links do Perfil e Sair */
+.user-bar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255, 0.4);
+    padding: 5px 15px;
+    border-radius: 20px; /* Botões arredondados */
+    transition: all 0.3s ease;
+}
+
+.user-bar a:hover {
+    background-color: #fff;
+    color: rgb(140, 70, 45);
+    border-color: #fff;
+}
+
+/* --- PAINEL DE ADMINISTRAÇÃO (Formulário) --- */
+.admin-panel {
+    background-color: #fff; /* Fundo branco limpo */
+    color: #333; /* Texto escuro para leitura */
+    max-width: 900px;
+    margin: 30px auto; /* Centraliza na página */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15); /* Sombra suave */
+    border-top: 5px solid rgb(183, 107, 75); /* Detalhe colorido no topo */
+}
+
+.admin-panel h3 {
+    margin-top: 0;
+    color: rgb(183, 107, 75);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-panel form {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebrar linha em telemóveis */
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Campos de texto e select */
+.admin-panel input, 
+.admin-panel select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex: 1; /* Esticam para ocupar espaço igual */
+    min-width: 150px; /* Tamanho mínimo */
+    font-size: 1rem;
+}
+
+/* Botão de Adicionar */
+.btn-add {
+    background-color: rgb(183, 107, 75);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.btn-add:hover {
+    background-color: rgb(130, 60, 40);
+}
+
+/* --- BOTÃO DE APAGAR (X Vermelho) --- */
+.btn-del {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: #ffebee; /* Fundo vermelho muito claro */
+    color: #c62828; /* Vermelho forte */
+    border: 1px solid #c62828;
+    border-radius: 50%; /* Círculo perfeito */
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: all 0.2s;
+}
+
+.btn-del:hover {
+    background-color: #c62828;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}

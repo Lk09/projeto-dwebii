@@ -1,0 +1,187 @@
+/* Garante que o body ocupe toda a altura da janela */
+body {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Espaça o conteúdo entre o topo e o footer */
+    min-height: 100vh; /* Garante que o body ocupe 100% da altura da janela */
+    background: url('../images/backimage.jpg') no-repeat center center fixed; /* Caminho para a imagem */
+    background-size: cover; /* Cobre toda a área do body */
+    background-color: rgb(183, 107, 75); /* Cor de fallback */
+    transition: background 0.5s ease;
+}
+
+/* Estilo para o cabeçalho */
+header {
+    width: 100%;
+    padding: 0px;
+    background-color: rgb(232, 229, 222); /* Fundo branco */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para destaque */
+}
+
+/* Navbar com flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Espaça os itens entre as extremidades */
+    align-items: center;
+    max-width: 1200px;
+    margin: 1; /* Centraliza a navbar */
+    padding: 0 20px;
+    background-color: rgb(232, 229, 222); /* Fundo branco */
+    position: relative;
+}
+
+/* Estilo para os links à esquerda e à direita */
+.nav-left a,
+.nav-right a {
+    text-decoration: white;
+    color: rgb(183, 107, 75);
+    margin: 0 0px;
+    font-size: 1.9em;
+    transition: color 0.3s ease, box-shadow 0.1s ease;
+    padding: 10px 20px; /* Adiciona espaçamento interno para parecer mais com botões */
+    border-radius: 5px; /* Bordas arredondadas */
+    
+}
+
+/* Efeito ao passar o rato */
+.nav-left a:hover,
+.nav-right a:hover {
+    color: rgb(175, 129, 109); /* Cor ao passar o rato */
+    
+    transform: translateY(-2px); /* Eleva o botão levemente */
+}
+
+/* Centraliza o logo */
+.nav-center .logo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Estilo específico para o logo da página Memórias no Mercado */
+.logo-mercado {
+    display: block;
+    margin: 0 auto; /* Centraliza o logo */
+    height: 100px; /* Ajuste o tamanho do logo */
+    object-fit: contain; /* Garante que o logo mantenha a proporção */
+    transition: transform 0.3s ease; /* Adiciona uma transição suave */
+}
+
+/* Efeito ao passar o rato no logo */
+.logo-mercado:hover {
+    /* Aumenta o logo levemente ao passar o rato */
+}
+
+/* Responsividade para telas menores */
+
+@media (max-width: 768px) {
+    body{
+        background: url('../images/backimage(1).jpg') no-repeat center center fixed; /* Caminho para a imagem */
+        background-size: cover; /* Cobre toda a área do body */
+        background-color: rgb(183, 107, 75); /* Cor de fallback */
+    }
+}
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row; /* Mantém os itens em linha */
+        justify-content: space-between; /* Espaça os itens como no PC */
+        padding: 10px 20px; /* Ajusta o espaçamento interno */
+        background-color: rgb(232, 229, 222); /* Garante o fundo branco */
+    }
+
+    .nav-left,
+    .nav-right {
+        margin-bottom: 10px;
+    }
+}
+/* Estilo para as seções */
+main section {
+    margin: 20px;
+    padding: 20px;
+    background: rgba(183, 107, 75, 0.897); /* Fundo translúcido */
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(183, 107, 75, 0.116);
+    width: 80%;
+    text-align: center;
+}
+
+/* Lista de eventos */
+main ul {
+    list-style: none;
+    padding: 0;
+}
+
+main ul li {
+    margin: 10px 0;
+    font-size: 1.2em;
+}
+
+/* Footer colado ao fundo */
+footer {
+    text-align: center;
+    margin-top: auto;
+    font-size: 0.9em;
+    color: #ffffff;
+    padding: 10px 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+}
+/* Atualização da caixa principal para melhor leitura */
+main section.sobre-box {
+    background: rgba(183, 107, 75, 0.92); /* Mais opacidade para contraste */
+    backdrop-filter: blur(8px); /* Efeito de vidro desfocado */
+    -webkit-backdrop-filter: blur(8px); /* Compatibilidade Safari */
+    padding: 40px; /* Mais ar à volta do texto */
+    max-width: 900px; /* Limita a largura para não ficar muito esticado */
+    margin: 40px auto; /* Centraliza na página */
+    border-radius: 12px; /* Cantos mais suaves */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Borda subtil */
+}
+
+/* Tipografia do texto */
+main section.sobre-box p {
+    text-align: left; /* Alinhamento à esquerda cansa menos a vista */
+    line-height: 1.8; /* Mais espaço entre linhas */
+    margin-bottom: 20px; /* Espaço entre parágrafos */
+    font-size: 1.1em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Leve sombra para destacar o branco */
+}
+
+/* Estilo do Título */
+main section.sobre-box h1 {
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Estilo do Botão (CTA) */
+.cta-container {
+    margin-top: 30px;
+    text-align: center; /* Botão centralizado */
+}
+
+.btn-cta {
+    display: inline-block;
+    padding: 12px 35px;
+    background-color: #ffffff;
+    color: rgba(183, 107, 75, 0.699);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-cta:hover {
+    background-color: rgb(232, 229, 222);
+    transform: translateY(-3px); /* Sobe ligeiramente */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}

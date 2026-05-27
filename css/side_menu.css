@@ -1,0 +1,140 @@
+/* =========================================
+   ESTILOS DO MENU LATERAL (MOBILE) - VERSÃO PREMIUM
+   ========================================= */
+
+/* 1. Botão Hambúrguer (Toggle) com ID ÚNICO */
+#mobile-menu-btn {
+    display: none;
+}
+
+/* Regras para Telemóvel (max-width: 768px) */
+@media (max-width: 768px) {
+    
+    /* MOSTRAR O BOTÃO */
+    #mobile-menu-btn {
+        display: block !important;
+        position: absolute;
+            
+        right: 20px;
+        z-index: 1100;
+        
+        /* Estilo limpo */
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        
+        color: rgb(183, 107, 75) !important;
+        font-size: 2.2em !important;
+        cursor: pointer;
+        padding: 5px;
+        transition: transform 0.3s ease;
+    }
+    
+    #mobile-menu-btn:active {
+        transform: scale(0.9); /* Efeito de clique */
+    }
+
+    /* ESCONDER OS LINKS NORMAIS */
+    .nav-left a,
+    .nav-right a {
+        display: none !important;
+    }
+
+    /* Ajuste do Logo */
+    .logo-mercado {
+        height: 60px;
+        margin: 0;
+    }
+}
+
+/* 2. Estrutura do Menu Lateral */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px; /* Ligeiramente mais largo */
+    height: 100%;
+    
+    /* Fundo Gradiente e Moderno */
+    background: linear-gradient(180deg, rgba(183, 107, 75, 0.98), rgba(139, 69, 40, 0.98));
+    
+    /* Sombra forte para dar profundidade */
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    
+    z-index: 2000; /* Garante que fica acima de tudo */
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* Animação suave e elástica */
+    
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.side-menu.active {
+    transform: translateX(0);
+}
+
+/* 3. Botão Fechar (X) - CORRIGIDO */
+.side-menu .close-menu {
+    align-self: flex-end;
+    background: transparent !important; /* Remove fundo cinzento/branco */
+    border: none !important;            /* Remove a borda quadrada */
+    outline: none !important;
+    box-shadow: none !important;
+    
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 2.5em;
+    font-weight: 300;
+    cursor: pointer;
+    margin-bottom: 40px; /* Mais espaço antes dos links */
+    transition: all 0.3s ease;
+    line-height: 1;
+}
+
+.side-menu .close-menu:hover {
+    color: #ffffff;
+    transform: rotate(90deg); /* Roda o X ao passar o rato */
+}
+
+/* 4. Links */
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.side-menu ul li {
+    margin: 0;
+    width: 100%;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.4em;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    
+    display: block;
+    padding: 15px 20px; /* Área de clique maior */
+    border-radius: 8px;
+    
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255,255,255,0.1); /* Linha divisória subtil */
+}
+
+/* Efeito Hover nos Links */
+.side-menu ul li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1); /* Fundo claro translúcido */
+    padding-left: 30px; /* Move o texto para a direita */
+    border-bottom-color: rgba(255,255,255,0.3);
+}
+
+/* Remove a borda do último item para ficar mais limpo */
+.side-menu ul li:last-child a {
+    border-bottom: none;
+}

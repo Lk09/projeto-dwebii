@@ -1,0 +1,46 @@
+.auth-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 50px;
+}
+.auth-box {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  color: #333;
+}
+.auth-box h2 {
+  color: rgb(183, 107, 75);
+  margin-bottom: 20px;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.auth-box button {
+  width: 100%;
+  padding: 10px;
+  background: rgb(183, 107, 75);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.auth-box button:hover {
+  background: rgb(160, 90, 60);
+}
+.msg {
+  text-align: center;
+  color: yellow;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px;
+  margin: 20px;
+  border-radius: 5px;
+}

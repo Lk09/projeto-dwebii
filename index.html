@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memórias no Mercado</title>
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+    <header>
+        <h1>Bem-vindo</h1>
+    </header>
+
+    <main>
+        <div class="logo-container">
+            <a href="login/login.php" class="logo-link" data-color="rgb(183, 107, 75)">
+                <img src="images/MemoriasNoMercado.jpg" alt="Bar 1" class="logo">
+                <p>Memorias no Mercado</p>
+            </a>
+            
+            </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2025 Bar Memórias</p>
+    </footer>
+
+    <script>
+        // 1. Selecionar Elementos: Guarda a referência de todos os links com a classe .logo-link
+        const logoLinks = document.querySelectorAll('.logo-link');
+        const body = document.body;
+
+        // 2. Adicionar Eventos: Percorre cada link encontrado
+        logoLinks.forEach(link => {
+            
+            // Quando o rato ENTRA na área do logótipo
+            link.addEventListener('mouseover', () => {
+                // Lê a cor guardada no HTML (data-color="rgb...")
+                const color = link.getAttribute('data-color');
+                // Aplica uma transição suave de meio segundo
+                body.style.transition = 'background 0.5s ease';
+                // Muda a cor de fundo do site
+                body.style.background = color;
+            });
+
+            // Quando o rato SAI da área do logótipo
+            link.addEventListener('mouseout', () => {
+                body.style.transition = 'background 0.5s ease';
+                // Restaura a cor original (Cinzento/Castanho padrão)
+                body.style.background = 'rgb(114, 99, 98)';
+            });
+        });
+    </script>
+</body>
+</html>

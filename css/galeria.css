@@ -1,0 +1,6 @@
+.galeria-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.foto-item { aspect-ratio: 4/3; overflow: hidden; background: #eee; }
+.foto-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-img { max-width: 100%; display: block; }
+@media (max-width:600px) { .galeria-grid { gap: 8px; } }
+

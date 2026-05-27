@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memórias no Mercado</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+    <link rel="stylesheet" href="css/mercado.css" />
+    <link rel="stylesheet" href="css/galeria.css" />
+    <link rel="stylesheet" href="css/side_menu.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="nav">
+          <img
+            src="images/MemoriasNoMercado1.jpg"
+            alt="Logo Memórias no Mercado"
+            class="logo-mercado"
+          />
+        </div>
+        <div class="nav-right">
+          <a href="index.html">Início</a>
+          <a href="menumercado.php">Menu</a>
+          <a href="galeria.html">Galeria</a>
+          <a href="sobre.html">Sobre Nós</a>
+        </div>
+        <!-- Botão de menu para smartphones -->
+        <button id="mobile-menu-btn" aria-label="Abrir menu">&#9776;</button>
+      </nav>
+    </header>
+
+    <!-- Menu lateral -->
+    <aside class="side-menu">
+      <button class="close-menu" aria-label="Fechar menu">&times;</button>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="menumercado.php">Menu</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="sobre.html">Sobre Nós</a></li>
+      </ul>
+    </aside>
+
+    <main>
+      <section>
+        <h1>O Nosso Espaço</h1>
+        <p>Conheça o ambiente único e os detalhes do nosso bar.</p>
+
+        <div class="galeria-grid">
+          <div class="foto-item">
+            <img
+              src="images/interior.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+
+          <div class="foto-item">
+            <img
+              src="images/tiki.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+
+          <div class="foto-item">
+            <img
+              src="images/bar3.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+
+          <div class="foto-item">
+            <img
+              src="images/esplanada.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+
+          <div class="foto-item">
+            <img
+              src="images/exterior.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+
+          <div class="foto-item">
+            <img
+              src="images/coktail.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+          <div class="foto-item">
+            <img
+              src="images/cocktail2.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+          <div class="foto-item">
+            <img
+              src="images/cocktail3.jpg"
+              alt=""
+              class="gallery-img"
+              loading="lazy"
+              sizes="(max-width:600px) 100vw, (max-width:1200px) 50vw, 33vw"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Memórias no Mercado. Todos os direitos reservados.</p>
+    </footer>
+    <script src="js/menu.js"></script>
+
+    <script>
+      // Garante que o código só corre quando o HTML estiver todo carregado
+      document.addEventListener("DOMContentLoaded", function () {
+        // 1. INJEÇÃO DE CSS (Cria os estilos do modal dinamicamente)
+        // Evita ter de criar classes extra no ficheiro CSS principal apenas para este efeito.
+        const style = document.createElement("style");
+        style.innerHTML = `
+        .img-modal {
+            position: fixed !important; /* Fixa o modal em cima de tudo */
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.95) !important; /* Fundo preto quase opaco */
+            z-index: 2147483647 !important; /* Número máximo para garantir que fica à frente de tudo */
+            display: none; /* Começa invisível */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            backdrop-filter: blur(5px); /* Efeito de desfoque no fundo */
+        }
+        .img-modal.open { display: flex !important; } /* Classe que torna o modal visível */
+        .img-modal-img {
+            max-width: 90%;
+            max-height: 80vh; /* Ocupa no máximo 80% da altura do ecrã */
+            object-fit: contain;
+            border: 2px solid white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+        .img-modal-caption { color: white; margin-top: 15px; font-size: 1.2rem; }
+        .img-modal-close {
+            position: absolute; top: 20px; right: 30px;
+            color: white; font-size: 40px; font-weight: bold;
+            cursor: pointer; background: none; border: none;
+            z-index: 2147483647;
+        }
+    `;
+        document.head.appendChild(style);
+
+        // 2. CRIAÇÃO DO HTML DO MODAL
+        // Cria a estrutura <div> que vai conter a imagem grande e o botão de fechar
+        const modal = document.createElement("div");
+        modal.className = "img-modal";
+        modal.innerHTML = `
+        <button class="img-modal-close" aria-label="Fechar">&times;</button>
+        <div class="img-modal-inner" style="text-align:center;">
+            <img class="img-modal-img" src="" alt="">
+            <p class="img-modal-caption"></p>
+        </div>`;
+        document.body.appendChild(modal);
+
+        // 3. SELEÇÃO DE ELEMENTOS
+        const modalImg = modal.querySelector(".img-modal-img");
+        const caption = modal.querySelector(".img-modal-caption");
+        const closeBtn = modal.querySelector(".img-modal-close");
+        const imgs = document.querySelectorAll(".gallery-img"); // Seleciona todas as imagens da galeria
+
+        // 4. FUNÇÃO PARA ABRIR O MODAL
+        function openModal(e) {
+          e.preventDefault();
+          const img = e.currentTarget;
+          modal.classList.add("open"); // Adiciona a classe que mostra o modal
+          modalImg.src = img.src; // Copia a imagem clicada para o modal
+          modalImg.alt = img.alt || "Foto da Galeria";
+          caption.textContent = img.alt || "";
+          document.body.style.overflow = "hidden"; // Impede o scroll da página de fundo
+        }
+
+        // 5. FUNÇÃO PARA FECHAR O MODAL
+        function closeModal() {
+          modal.classList.remove("open"); // Remove a classe, escondendo o modal
+          modalImg.src = ""; // Limpa a imagem
+          document.body.style.overflow = ""; // Devolve o scroll à página
+        }
+
+        // 6. ADICIONAR EVENT LISTENERS (Gatilhos)
+        // Adiciona o clique a cada imagem da galeria
+        imgs.forEach((i) => i.addEventListener("click", openModal));
+
+        // Configura formas de fechar
+        closeBtn.addEventListener("click", closeModal); // Clicar no X
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeModal(); // Clicar na área preta fora da imagem
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeModal(); // Pressionar a tecla ESC
+        });
+      });
+    </script>
+    <script src="js/menu.js"></script>
+  </body>
+</html>

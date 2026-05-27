@@ -1,0 +1,127 @@
+/* Garante que o body ocupe toda a altura da janela */
+body {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Espaça o conteúdo entre o topo e o footer */
+    min-height: 100vh; /* Garante que o body ocupe 100% da altura da janela */
+    background:rgb(183, 107, 75); /* Gradiente inicial */
+    background-color: rgb(183, 107, 75); /* Cor de fallback para navegadores antigos */
+    transition: background 0.5s ease;
+}
+
+/* Espaçamento entre o título e os logotipos */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px; /* Espaçamento entre o título e os logotipos */
+    gap: 40px; /* Espaçamento adicional entre os elementos dentro do main */
+}
+
+/* Header no topo */
+header {
+    text-align: center;
+    margin-top: 0; /* Remove o espaçamento superior do título */
+    padding-top: 50px; /* Adiciona um pequeno espaçamento interno no topo */
+}
+
+.logo-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Espaçamento entre os logotipos */
+}
+
+.logo-link {
+    text-decoration: none;
+    color: #ffffff;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.1);
+}
+
+.logo-link:nth-child(1):hover ~ body {
+    background: linear-gradient(to right, rgb(183, 107, 75), rgb(24, 87, 128));
+}
+
+.logo {
+    width: 150px;
+    height: auto;
+    border-radius: 100px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+}
+
+/* Footer colado ao fundo */
+footer {
+    text-align: center;
+    margin-top: auto; /* Empurra o footer para o final */
+    font-size: 0.9em;
+    color: #ffffff;
+    padding: 10px 0;
+    width: 100%; /* Garante que o footer ocupe toda a largura */
+    background: rgba(0, 0, 0, 0.2); /* Fundo opcional para destaque */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .logo {
+        width: 100px;
+    }
+}
+
+
+/* Estilos para o menu lateral (escondido por defeito) */
+.side-menu {
+    position: fixed;
+    top: 0;
+    right: -250px; /* Começa fora do ecrã */
+    width: 250px;
+    height: 100%;
+    background-color: #333;
+    color: white;
+    padding-top: 60px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+.side-menu.active {
+    right: 0; /* Aparece no ecrã */
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.side-menu ul li {
+    padding: 15px 20px;
+}
+
+.side-menu ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2em;
+}
+
+.close-menu {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2em;
+    cursor: pointer;
+}
+

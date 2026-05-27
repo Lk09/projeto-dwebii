@@ -1,0 +1,305 @@
+/* Garante que o body ocupe toda a altura da janela */
+body {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Espaça o conteúdo entre o topo e o footer */
+    min-height: 100vh; /* Garante que o body ocupe 100% da altura da janela */
+    /*background: url('../images/backimage.jpg') no-repeat center center fixed; /* Caminho para a imagem */
+    background-size: cover; /* Cobre toda a área do body */
+    background-color: rgb(183, 107, 75); /* Cor de fallback */
+    transition: background 0.5s ease;
+}
+
+/* Estilo para o cabeçalho */
+header {
+    width: 100%;
+    padding: 0px;
+    background-color: rgb(232, 229, 222); /* Fundo branco */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra para destaque */
+}
+
+/* Navbar com flexbox */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Espaça os itens entre as extremidades */
+    align-items: center;
+    max-width: 1200px;
+    margin: 1; /* Centraliza a navbar */
+    padding: 0 20px;
+    background-color: rgb(232, 229, 222); /* Fundo branco */
+    position: relative;
+}
+
+/* Estilo para os links à esquerda e à direita */
+.nav-left a,
+.nav-right a {
+    text-decoration: white;
+    color: rgb(183, 107, 75);
+    margin: 0 0px;
+    font-size: 1.9em;
+    transition: color 0.3s ease, box-shadow 0.1s ease;
+    padding: 10px 20px; /* Adiciona espaçamento interno para parecer mais com botões */
+    border-radius: 5px; /* Bordas arredondadas */
+    
+}
+
+/* Efeito ao passar o rato */
+.nav-left a:hover,
+.nav-right a:hover {
+    color: rgb(175, 129, 109); /* Cor ao passar o rato */
+    
+    transform: translateY(-2px); /* Eleva o botão levemente */
+}
+
+/* Centraliza o logo */
+.nav-center .logo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Estilo específico para o logo da página Memórias no Mercado */
+.logo-mercado {
+    display: block;
+    margin: 0 auto; /* Centraliza o logo */
+    height: 100px; /* Ajuste o tamanho do logo */
+    object-fit: contain; /* Garante que o logo mantenha a proporção */
+    transition: transform 0.3s ease; /* Adiciona uma transição suave */
+}
+
+/* Efeito ao passar o rato no logo */
+.logo-mercado:hover {
+    /* Aumenta o logo levemente ao passar o rato */
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: row; /* Mantém os itens em linha */
+        justify-content: space-between; /* Espaça os itens como no PC */
+        padding: 10px 20px; /* Ajusta o espaçamento interno */
+        background-color: rgb(232, 229, 222); /* Garante o fundo branco */
+       
+    }
+
+    .nav-left,
+    .nav-right {
+        margin-bottom: 10px;
+    }
+}
+
+/* Esconde os botões do cabeçalho em smartphones */
+@media (max-width: 768px) {
+    .nav-left a,
+    .nav-right a {
+        display: none; /* Esconde apenas os links */
+    }
+
+    .logo-mercado {
+        display: block;
+        margin: 0; /* Remove o alinhamento central */
+        height: 60px; /* Reduz o tamanho do logo */
+        object-fit: contain; /* Garante que o logo mantenha a proporção */
+    }
+
+    .menu-toggle {
+        display: block; /* Exibe o botão hambúrguer */
+        background: none;
+        border: none;
+        color: rgb(183, 107, 75); /* Cor preta para combinar com o fundo branco */
+        font-size: 2em;
+        cursor: pointer;
+    }
+
+    .nav-left a,
+    .nav-right a {
+        display: none; /* Esconde os links do cabeçalho */
+    }
+}
+
+/* Esconde o botão hambúrguer em telas maiores (PCs) */
+.menu-toggle {
+    display: none; /* Esconde o botão por padrão */
+}
+
+/* Estilo para as seções */
+main section {
+    margin: 20px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1); /* Fundo translúcido */
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    text-align: center;
+}
+
+/* Lista de eventos */
+main ul {
+    list-style: none;
+    padding: 0;
+}
+
+main ul li {
+    margin: 10px 0;
+    font-size: 1.2em;
+}
+
+/* Footer colado ao fundo */
+footer {
+    text-align: center;
+    margin-top: auto;
+    font-size: 0.9em;
+    color: #ffffff;
+    padding: 10px 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.2);
+}
+body {
+    background-color: #B86D53; /* Ou branco #fff */
+    color: rgb(232, 229, 222);
+    /*font-family: 'Playfair Display', sans-serif;  Fonte limpa */
+}
+
+/* Layout em Grelha (Colunas como no Base Porto) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Cria colunas automáticas */
+    gap: 40px; /* Espaço entre colunas */
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+/* Estilo do Bloco da Categoria */
+.menu-section {
+    margin-bottom: 30px;
+    break-inside: avoid; /* Evita partir a meio ao imprimir ou em colunas */
+}
+
+/* Título da Categoria */
+.categoria-titulo {
+    font-family: 'Playfair Display', serif; /* Toque elegante */
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid rgb(232, 229, 222);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* Lista sem pontos */
+.lista-produtos {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Cada Item */
+.produto-item {
+    margin-bottom: 15px;
+}
+
+/* Linha do Nome e Preço */
+.produto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: bold;
+    font-size: 1rem;
+    border-bottom: 1px dotted #ccc; /* Linha pontilhada subtil */
+    padding-bottom: 5px;
+}
+
+.produto-nome {
+    text-transform: uppercase;
+}
+
+.produto-detalhe {
+    white-space: nowrap; /* Não deixar o preço quebrar linha */
+}
+
+.tamanho {
+    font-size: 0.8rem;
+    color: rgb(232, 229, 222);
+    margin-right: 5px;
+    font-weight: normal;
+}
+
+/* Descrição (Ingredientes) */
+.produto-desc {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 5px;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+/* Responsivo (Telemóvel) */
+@media (max-width: 768px) {
+    .menu-grid {
+        grid-template-columns: 1fr; /* Uma coluna só */
+        gap: 20px;
+    }
+}
+
+main.menu-container {
+    padding-top: 20px; /* Reduzir o espaço acima */
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+main.menu-container h1 {
+    margin-top: 0; /* Remove margem superior */
+    margin-bottom: 30px;
+    font-size: 2.5rem; /* Ajuste conforme necessário */
+    text-transform: uppercase; /* Se o menu usa maiúsculas */
+    letter-spacing: 2px; /* Se o menu tem espaçamento entre letras */
+    color: rgb(232, 229, 222); /* Use a cor do seu menu (ajuste conforme cor atual) */
+    font-weight: 600;
+}
+
+/* Botões de Navegação Rápida */
+.categoria-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.botao-categoria {
+    padding: 10px 20px;
+    background-color: rgb(232, 229, 222);
+    color: rgb(183, 107, 75);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    border: 2px solid rgb(183, 107, 75);
+}
+
+.botao-categoria:hover {
+    background-color: rgb(183, 107, 75);
+    color: rgb(232, 229, 222);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .categoria-botoes {
+        gap: 10px;
+    }
+    
+    .botao-categoria {
+        padding: 8px 15px;
+        font-size: 0.85rem;
+    }
+}
